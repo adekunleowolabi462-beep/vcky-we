@@ -6,7 +6,6 @@ import {
 
 import {
     collection,
-    doc,
     getDocs,
     addDoc,
     query,
@@ -37,99 +36,83 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 async function loadUsers() {
-    usersList.textContent = "Loading users...";
-
     try {
         const snapshot = await getDocs(collection(db, "users"));
-
         usersList.innerHTML = "";
 
         snapshot.forEach((userDoc) => {
             if (userDoc.id === currentUser.uid) return;
 
             const userData = userDoc.data();
-
             const button = document.createElement("div");
+
             button.className = "user";
+            button.textContent = userData.fullName || userData.username || "VICKY WEB User";
 
-            const name = userData.fullName || userData.username || "VICKY WEB user";
-            button.textContent = name;
-
-            button.addEventListener("click", () => {
-                document.querySelectorAll(".user").forEach(item => {
-                    item.classList.remove("active");
-                });
+            button.onclick = () => {
+                document.querySelectorAll(".user").forEach(item =>
+                    item.classList.remove("active")
+                );
 
                 button.classList.add("active");
-                openChat(userDoc.id, name);
-            });
+                openChat(userDoc.id, button.textContent);
+            };
 
             usersList.appendChild(button);
         });
 
         if (!usersList.children.length) {
-            usersList.textContent = "No other users registered yet.";
+            usersList.textContent = "No other users found.";
         }
 
     } catch (error) {
-        usersList.textContent = "Could not load users: " + error.message;
+        usersList.textContent = "Error loading users: " + error.message;
     }
 }
 
 function openChat(otherUserId, otherUserName) {
     selectedUser = otherUserId;
-
     chatTitle.textContent = otherUserName;
-    messagesBox.textContent = "Loading messages...";
 
     messageInput.disabled = false;
     sendButton.disabled = false;
 
-    if (unsubscribeMessages) {
-        unsubscribeMessages();
-    }
+    if (unsubscribeMessages) unsubscribeMessages();
 
-    const members = [currentUser.uid, otherUserId].sort();
-    const conversationId = members.join("_");
+    const conversationId = [currentUser.uid, otherUserId].sort().join("_");
 
     const messagesRef = collection(
-        db,
-        "conversations",
-        conversationId,
-        "messages"
+        db, "conversations", conversationId, "messages"
     );
 
-    const messagesQuery = query(
-        messagesRef,
-        orderBy("createdAt", "asc")
-    );
+    const messagesQuery = query(messagesRef, orderBy("createdAt", "asc"));
 
     unsubscribeMessages = onSnapshot(messagesQuery, (snapshot) => {
         messagesBox.innerHTML = "";
 
         if (snapshot.empty) {
-            messagesBox.textContent = "Start your conversation!";
+            messagesBox.textContent = "No messages yet. Say hello!";
             return;
         }
 
         snapshot.forEach((messageDoc) => {
             const data = messageDoc.data();
-
             const bubble = document.createElement("div");
+
             bubble.className = "message";
 
             if (data.senderId === currentUser.uid) {
                 bubble.classList.add("mine");
             }
 
-            bubble.textContent = data.text || "";
+            bubble.textContent = data.text;
             messagesBox.appendChild(bubble);
         });
 
         messagesBox.scrollTop = messagesBox.scrollHeight;
 
     }, (error) => {
-        messagesBox.textContent = "Could not load messages: " + error.message;
+        messagesBox.textContent = "Message error: " + error.message;
     });
 }
 
@@ -140,8 +123,7 @@ messageForm.addEventListener("submit", async (event) => {
 
     if (!text || !selectedUser) return;
 
-    const members = [currentUser.uid, selectedUser].sort();
-    const conversationId = members.join("_");
+    const conversationId = [currentUser.uid, selectedUser].sort().join("_");
 
     sendButton.disabled = true;
 
@@ -149,7 +131,7 @@ messageForm.addEventListener("submit", async (event) => {
         await addDoc(
             collection(db, "conversations", conversationId, "messages"),
             {
-                text: text,
+                text,
                 senderId: currentUser.uid,
                 receiverId: selectedUser,
                 createdAt: serverTimestamp()
@@ -159,7 +141,7 @@ messageForm.addEventListener("submit", async (event) => {
         messageInput.value = "";
 
     } catch (error) {
-        alert("Message could not be sent: " + error.message);
+        alert("Could not send message: " + error.message);
     }
 
     sendButton.disabled = false;
