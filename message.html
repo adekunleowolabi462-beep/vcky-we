@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICKY WEB - Messages</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f3f8;
+        }
+
+        header {
+            background: #5636c9;
+            color: white;
+            padding: 18px 25px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1100px;
+            height: 75vh;
+            min-height: 500px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px #ddd;
+        }
+
+        .users {
+            width: 32%;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+        }
+
+        .users h2 {
+            padding: 15px;
+            margin: 0;
+        }
+
+        .user {
+            padding: 15px;
+            border-top: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .user:hover, .user.active {
+            background: #eeeaff;
+        }
+
+        .chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .chat-header {
+            padding: 18px;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+        }
+
+        #messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .message {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 12px;
+            max-width: 75%;
+            overflow-wrap: anywhere;
+            background: #eee;
+        }
+
+        .message.mine {
+            background: #5636c9;
+            color: white;
+            margin-left: auto;
+        }
+
+        .send-area {
+            display: flex;
+            padding: 15px;
+            gap: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .send-area input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+        }
+
+        button {
+            border: none;
+            background: #5636c9;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                margin: 10px;
+                height: 80vh;
+            }
+
+            .users {
+                width: 38%;
+            }
+
+            .send-area {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>VICKY WEB</h2>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="message.html">Messages</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <aside class="users">
+        <h2>People</h2>
+        <div id="usersList">Loading users...</div>
+    </aside>
+
+    <section class="chat">
+
+        <div class="chat-header" id="chatTitle">
+            Select someone to start chatting
+        </div>
+
+        <div id="messages">
+            Your conversations will appear here.
+        </div>
+
+        <form class="send-area" id="messageForm">
+            <input
+                type="text"
+                id="messageInput"
+                placeholder="Write a message..."
+                autocomplete="off"
+                disabled
+            >
+            <button type="submit" id="sendButton" disabled>
+                Send
+            </button>
+        </form>
+
+    </section>
+
+</div>
+
+<script type="module" src="js/message.js"></script>
+
+</body>
+</html>
