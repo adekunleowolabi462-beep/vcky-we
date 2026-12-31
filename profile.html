@@ -3,51 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile - VICKY WEB</title>
+
+    <title>My Profile | VICKY WEB</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="social-body">
+<body class="social-body professional-profile">
 
 <header class="social-header">
     <h1>VICKY WEB</h1>
 
     <nav>
         <a href="home.html">Home</a>
-        <a href="messages.html">Messages</a>
+        <a href="profile.html">Profile</a>
+        <a href="message.html">Messages</a>
         <button id="logoutBtn">Logout</button>
     </nav>
 </header>
 
 <main class="profile-container">
 
-    <div class="profile-cover">
-        <h1>My Profile</h1>
-        <p>Welcome to your VICKY WEB profile</p>
-    </div>
+    <!-- COVER AREA -->
+    <section class="profile-cover">
+        <div class="cover-overlay">
+            <span>VICKY WEB COMMUNITY</span>
+            <h1>Your Space. Your Story.</h1>
+            <p>Connect, share and express yourself.</p>
+        </div>
+    </section>
 
+    <!-- PROFILE INFORMATION -->
     <section class="profile-information">
 
-        <div class="profile-picture">
-    <img id="profileImage" src="" alt="Profile Picture">
-</div>
+        <div class="profile-main">
 
-<input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp">
+            <div class="profile-picture">
+                <img
+                    id="profileImage"
+                    src=""
+                    alt="Profile Picture"
+                >
+            </div>
 
-<button id="uploadPhotoBtn">Upload Profile Picture</button>
+            <div class="profile-heading">
+                <h2 id="profileName">Loading profile...</h2>
+                <p id="profileUsername">@username</p>
+                <p id="profileEmail"></p>
+            </div>
 
-<p id="uploadStatus"></p>
+            <div class="profile-photo-actions">
+                <label for="photoInput" class="choose-photo">
+                    Choose Profile Photo
+                </label>
 
-        <h2 id="profileName">Loading name...</h2>
-        <p id="profileUsername">@username</p>
-        <p id="profileEmail">Loading email...</p>
+                <input
+                    type="file"
+                    id="photoInput"
+                    accept="image/png,image/jpeg,image/webp"
+                >
 
-        <hr>
+                <button id="uploadPhotoBtn">
+                    Upload Photo
+                </button>
 
-        <h3>About Me</h3>
-        <p id="profileBio">Welcome to my VICKY WEB profile!</p>
+                <p id="uploadStatus"></p>
+            </div>
 
-        <button id="editProfileBtn">Edit Profile</button>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <!-- PROFILE NAVIGATION -->
+        <nav class="profile-tabs">
+            <a href="#about" class="active">About</a>
+            <a href="#posts">Posts</a>
+            <a href="#photos">Photos</a>
+            <a href="#friends">Friends</a>
+        </nav>
+
+    </section>
+
+    <!-- PROFILE CONTENT -->
+    <section class="profile-content">
+
+        <div class="profile-about-card" id="about">
+
+            <h2>About Me</h2>
+
+            <p id="profileBio">
+                Welcome to my VICKY WEB profile!
+            </p>
+
+            <button id="editProfileBtn">
+                Edit Profile
+            </button>
+
+        </div>
+
+        <div class="profile-timeline" id="posts">
+
+            <div class="timeline-heading">
+                <h2>My Posts</h2>
+                <p>Your activity and shared moments.</p>
+            </div>
+
+            <div id="postsContainer">
+                <p class="empty-posts">
+                    Your posts will appear here.
+                </p>
+            </div>
+
+        </div>
 
     </section>
 
