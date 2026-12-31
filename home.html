@@ -69,6 +69,7 @@
 
         #discoveryFeed .discovery-image-link {
             display: block;
+            overflow: hidden;
         }
 
         #discoveryFeed .discovery-card img {
@@ -128,6 +129,10 @@
             margin-bottom: 20px;
         }
 
+        .member-feed {
+            margin-top: 35px;
+        }
+
         @media (max-width: 650px) {
             #discoveryFeed {
                 grid-template-columns: 1fr;
@@ -142,12 +147,9 @@
             }
         }
     </style>
-
 </head>
 
 <body class="social-body modern-home">
-
-    <!-- HEADER -->
 
     <header class="social-header">
 
@@ -168,12 +170,7 @@
 
     </header>
 
-
-    <!-- MAIN LAYOUT -->
-
     <main class="modern-layout">
-
-        <!-- LEFT SIDEBAR -->
 
         <aside class="home-sidebar">
 
@@ -191,12 +188,7 @@
 
         </aside>
 
-
-        <!-- CENTER FEED -->
-
         <section class="modern-feed">
-
-            <!-- WELCOME -->
 
             <div class="home-welcome">
 
@@ -211,9 +203,6 @@
 
             </div>
 
-
-            <!-- CREATE POST -->
-
             <div class="modern-create-post">
 
                 <h3>What's on your mind?</h3>
@@ -225,9 +214,7 @@
 
                 <div class="post-upload-area">
 
-                    <label for="postImage">
-                        📷 Add Photo
-                    </label>
+                    <label for="postImage">📷 Add Photo</label>
 
                     <input
                         type="file"
@@ -245,9 +232,6 @@
 
             </div>
 
-
-            <!-- DISCOVERY -->
-
             <section class="discovery-section" id="discover">
 
                 <div class="discovery-intro">
@@ -264,9 +248,6 @@
 
                 </div>
 
-
-                <!-- CATEGORY FILTERS -->
-
                 <div class="section-heading">
 
                     <h2>Discover the World</h2>
@@ -275,35 +256,93 @@
 
                 </div>
 
-
                 <div class="discovery-filters" id="discoveryFilters">
 
                     <button class="active" data-filter="all">🌎 All</button>
-
                     <button data-filter="animals">🐶 Animals</button>
-
                     <button data-filter="fashion">👗 Fashion</button>
-
                     <button data-filter="cars">🚗 Cars</button>
-
                     <button data-filter="travel">✈️ Travel</button>
-
                     <button data-filter="food">🍕 Food</button>
-
                     <button data-filter="nature">🌳 Nature</button>
-
                     <button data-filter="lifestyle">✨ Lifestyle</button>
 
                 </div>
 
-
-                <!-- AUTOMATIC DISCOVERY FEED -->
-
                 <div id="discoveryFeed">
-
                     <p>Loading discoveries...</p>
+                </div>
+
+                <button id="loadMoreDiscoveries">
+                    Load More Discoveries
+                </button>
+
+            </section>
+
+            <section class="member-feed">
+
+                <div class="section-heading">
+
+                    <h2>Community News Feed</h2>
+
+                    <p>
+                        See what members are sharing on VICKY WEB.
+                    </p>
 
                 </div>
 
+                <div id="postsContainer"></div>
 
-                <button
+            </section>
+
+        </section>
+
+        <aside class="home-right-sidebar">
+
+            <div class="right-sidebar-card">
+
+                <h3>🌟 Trending on VICKY WEB</h3>
+
+                <p>🐶 Animals and Pets</p>
+                <p>🌍 Travel and Adventure</p>
+                <p>📸 Photography</p>
+                <p>🌳 Nature and Wildlife</p>
+                <p>🍔 Food and Lifestyle</p>
+
+            </div>
+
+            <div class="right-sidebar-card">
+
+                <h3>👥 People You May Know</h3>
+
+                <p>
+                    Discover new people and make friends.
+                </p>
+
+            </div>
+
+            <div class="right-sidebar-card">
+
+                <h3>💙 About VICKY WEB</h3>
+
+                <p>
+                    A community where people connect,
+                    discover interesting things and
+                    share beautiful moments.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </main>
+
+    <footer class="home-footer">
+        <p>© 2026 VICKY WEB. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script src="js/discovery.js"></script>
+
+</body>
+</html>
