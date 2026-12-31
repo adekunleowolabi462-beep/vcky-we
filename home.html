@@ -5,9 +5,144 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>VICKY WEB - Discover Your World</title>
+    <title>VICKY WEB | Discover Your World</title>
 
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .discovery-section {
+            margin-top: 25px;
+        }
+
+        .discovery-intro {
+            background: linear-gradient(135deg, #102b50, #2466a3);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .discovery-intro h2 {
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .discovery-intro p {
+            line-height: 1.7;
+        }
+
+        .discovery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .discovery-filters button {
+            border: 1px solid #ddd;
+            background: white;
+            padding: 10px 17px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .discovery-filters button.active,
+        .discovery-filters button:hover {
+            background: #1769aa;
+            color: white;
+            border-color: #1769aa;
+        }
+
+        #discoveryFeed {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        #discoveryFeed .discovery-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        #discoveryFeed .discovery-image-link {
+            display: block;
+        }
+
+        #discoveryFeed .discovery-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+            transition: transform .3s ease;
+        }
+
+        #discoveryFeed .discovery-image-link:hover img {
+            transform: scale(1.04);
+        }
+
+        #discoveryFeed .discovery-caption {
+            padding: 17px;
+        }
+
+        .discovery-category {
+            font-size: 11px;
+            font-weight: bold;
+            color: #1769aa;
+            letter-spacing: 1px;
+        }
+
+        #discoveryFeed .discovery-caption h3 {
+            margin: 9px 0;
+            font-size: 18px;
+        }
+
+        #discoveryFeed .discovery-caption p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .discovery-more {
+            display: inline-block;
+            margin-top: 10px;
+            color: #1769aa;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        #loadMoreDiscoveries {
+            display: block;
+            margin: 25px auto;
+            padding: 13px 30px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .home-welcome {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 650px) {
+            #discoveryFeed {
+                grid-template-columns: 1fr;
+            }
+
+            #discoveryFeed .discovery-card img {
+                height: 250px;
+            }
+
+            .discovery-intro h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+
 </head>
 
 <body class="social-body modern-home">
@@ -51,8 +186,7 @@
             <a href="profile.html">👤 My Profile</a>
             <a href="message.html">💬 Messages</a>
             <a href="#discover">🌍 Discover</a>
-            <a href="#animal-world">🐶 Animal World</a>
-            <a href="#nature">🌳 Nature</a>
+            <a href="#discoveryFilters">📸 Categories</a>
             <a href="#postsContainer">📰 News Feed</a>
 
         </aside>
@@ -62,7 +196,7 @@
 
         <section class="modern-feed">
 
-            <!-- WELCOME BANNER -->
+            <!-- WELCOME -->
 
             <div class="home-welcome">
 
@@ -71,8 +205,8 @@
                 <h2>Discover. Connect. Share.</h2>
 
                 <p>
-                    Explore beautiful moments, meet interesting people
-                    and share your world with VICKY WEB.
+                    Explore beautiful pictures, discover new ideas,
+                    meet interesting people and share your world.
                 </p>
 
             </div>
@@ -112,270 +246,64 @@
             </div>
 
 
-            <!-- DISCOVERY SECTION -->
+            <!-- DISCOVERY -->
 
             <section class="discovery-section" id="discover">
 
-                <div class="section-heading">
+                <div class="discovery-intro">
 
-                    <h2>Explore the World</h2>
+                    <span>YOUR WORLD OF DISCOVERY</span>
+
+                    <h2>Explore Something Amazing</h2>
 
                     <p>
-                        Discover amazing pictures, places,
-                        people and interesting things.
+                        From beautiful animals and fashion to luxury cars,
+                        travel, food and nature. Find something interesting
+                        every time you visit VICKY WEB.
                     </p>
 
                 </div>
 
 
-                <div class="discovery-grid">
-
-                    <!-- ANIMALS -->
-
-                    <article
-                        class="discovery-card"
-                        id="animal-world"
-                        data-category="animals"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
-                            alt="Beautiful dog"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>🐶 Animal World</h3>
-
-                            <p>
-                                Discover amazing animals,
-                                pets and wildlife.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- TRAVEL -->
-
-                    <article
-                        class="discovery-card"
-                        data-category="travel"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
-                            alt="Beautiful mountain landscape"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>🌍 Beautiful Places</h3>
-
-                            <p>
-                                Explore breathtaking destinations
-                                around the world.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- NATURE -->
-
-                    <article
-                        class="discovery-card"
-                        id="nature"
-                        data-category="animals"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
-                            alt="Green forest"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>🌳 Nature & Wildlife</h3>
-
-                            <p>
-                                Discover forests, wildlife
-                                and beautiful nature.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- FOOD -->
-
-                    <article
-                        class="discovery-card"
-                        data-category="food"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900"
-                            alt="Delicious food"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>🍕 Food & Cooking</h3>
-
-                            <p>
-                                Discover delicious meals
-                                and cooking inspiration.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CARS -->
-
-                    <article
-                        class="discovery-card"
-                        data-category="cars"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
-                            alt="Luxury car"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>🚗 Cars & Technology</h3>
-
-                            <p>
-                                Explore luxury cars,
-                                gadgets and innovation.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- FASHION -->
-
-                    <article
-                        class="discovery-card"
-                        data-category="fashion"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900"
-                            alt="Fashion and style"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>👗 Fashion & Style</h3>
-
-                            <p>
-                                Discover clothing, shoes,
-                                hairstyles and trends.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- LIFESTYLE -->
-
-                    <article
-                        class="discovery-card"
-                        data-category="lifestyle"
-                    >
-
-                        <img
-                            src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=900"
-                            alt="Beauty and lifestyle"
-                        >
-
-                        <div class="discovery-caption">
-
-                            <h3>✨ Lifestyle & Beauty</h3>
-
-                            <p>
-                                Explore beauty, skincare,
-                                fitness and lifestyle.
-                            </p>
-
-                            <span>Explore More →</span>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </section>
-
-
-            <!-- COMMUNITY NEWS FEED -->
-
-            <section class="member-feed">
+                <!-- CATEGORY FILTERS -->
 
                 <div class="section-heading">
 
-                    <h2>Community News Feed</h2>
+                    <h2>Discover the World</h2>
 
-                    <p>
-                        See what people are sharing
-                        on VICKY WEB.
-                    </p>
+                    <p>Choose a category to explore.</p>
 
                 </div>
 
-                <div id="postsContainer"></div>
 
-            </section>
+                <div class="discovery-filters" id="discoveryFilters">
 
-        </section>
+                    <button class="active" data-filter="all">🌎 All</button>
 
+                    <button data-filter="animals">🐶 Animals</button>
 
-        <!-- RIGHT SIDEBAR -->
+                    <button data-filter="fashion">👗 Fashion</button>
 
-        <aside class="home-right-sidebar">
+                    <button data-filter="cars">🚗 Cars</button>
 
-            <div class="right-sidebar-card">
+                    <button data-filter="travel">✈️ Travel</button>
 
-                <h3>🌟 Trending on VICKY WEB</h3>
+                    <button data-filter="food">🍕 Food</button>
 
-                <p>🐶 Animals and Pets</p>
-                <p>🌍 Travel and Adventure</p>
-                <p>📸 Photography</p>
-                <p>🌳 Nature and Wildlife</p>
-                <p>🍔 Food and Lifestyle</p>
+                    <button data-filter="nature">🌳 Nature</button>
 
-            </div>
+                    <button data-filter="lifestyle">✨ Lifestyle</button>
+
+                </div>
 
 
-            <div class="right-sidebar-card">
+                <!-- AUTOMATIC DISCOVERY FEED -->
 
-                <h3>👥 People You May Know</h3>
+                <div id="discoveryFeed">
 
-                <p>
-                    Discover new people
-                    and make friends.
-                </p>
+                    <p>Loading discoveries...</p>
+
+                </div>
+
+
+                <button
