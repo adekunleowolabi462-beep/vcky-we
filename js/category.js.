@@ -1,0 +1,215 @@
+const categories = {
+
+    fashion: {
+        title: "👗 Fashion & Style",
+        description: "Discover fashion inspiration, beautiful outfits, hairstyles, shoes and the latest style trends.",
+        topics: {
+            "All": [
+                ["Fashion Inspiration", "Discover beautiful fashion ideas and outfit inspiration.", "photo-1483985988355-763728e1935b"],
+                ["Street Style", "Explore everyday street fashion and creative outfits.", "photo-1529139574466-a303027c1d8b"],
+                ["Elegant Fashion", "Discover elegant outfits and modern fashion.", "photo-1539109136881-3be0616acf4b"],
+                ["Men's Style", "Explore modern men's clothing and outfit inspiration.", "photo-1617137968427-85924c800a22"],
+                ["Shoes & Sneakers", "Discover sneakers, footwear and shoe trends.", "photo-1542291026-7eec264c27ff"],
+                ["Accessories", "Explore bags, watches, jewellery and accessories.", "photo-1584917865442-de89df76afd3"]
+            ],
+            "Men's Fashion": [
+                ["Modern Men's Style", "Find inspiration for everyday men's outfits.", "photo-1617137968427-85924c800a22"],
+                ["Smart Casual", "Explore smart casual clothing ideas.", "photo-1618354691373-d851c5c3a990"],
+                ["Streetwear", "Discover modern streetwear inspiration.", "photo-1523398002811-999ca8dec234"]
+            ],
+            "Women's Fashion": [
+                ["Elegant Outfits", "Discover elegant outfit inspiration.", "photo-1539109136881-3be0616acf4b"],
+                ["Street Fashion", "Explore stylish everyday outfits.", "photo-1529139574466-a303027c1d8b"],
+                ["Fashion Trends", "See modern fashion inspiration.", "photo-1483985988355-763728e1935b"]
+            ],
+            "Shoes": [
+                ["Sneakers", "Explore popular sneaker styles.", "photo-1542291026-7eec264c27ff"],
+                ["Footwear", "Discover fashionable footwear.", "photo-1543163521-1bf539c55dd2"]
+            ],
+            "Accessories": [
+                ["Bags", "Discover bags and fashion accessories.", "photo-1584917865442-de89df76afd3"],
+                ["Watches", "Explore watches and stylish accessories.", "photo-1524805444758-089113d48a6d"]
+            ]
+        }
+    },
+
+    animals: {
+        title: "🐶 Animals & Pets",
+        description: "Discover amazing animals, adorable pets and beautiful wildlife.",
+        topics: {
+            "All": [
+                ["Beautiful Dogs", "Discover adorable dogs and different breeds.", "photo-1552053831-71594a27632d"],
+                ["Cute Cats", "Explore lovely cats and kittens.", "photo-1514888286974-6c03e2ca1dba"],
+                ["Wildlife", "Discover amazing wildlife around the world.", "photo-1459262838948-3e2de6c1ec80"],
+                ["Birds", "Explore beautiful birds and nature.", "photo-1444464666168-49d633b86797"],
+                ["Horses", "Discover beautiful horses.", "photo-1534307672088-98c6dfe36b42"],
+                ["Ocean Life", "Explore amazing ocean creatures.", "photo-1545670723-196ed0954986"]
+            ],
+            "Dogs": [
+                ["Dogs", "Discover beautiful dog breeds.", "photo-1552053831-71594a27632d"],
+                ["Puppies", "Enjoy adorable puppy pictures.", "photo-1516734212186-a967f81ad0d7"]
+            ],
+            "Cats": [
+                ["Cats", "Explore beautiful cats.", "photo-1514888286974-6c03e2ca1dba"],
+                ["Kittens", "Discover adorable kittens.", "photo-1573865526739-10659fec78a5"]
+            ],
+            "Wildlife": [
+                ["Wild Animals", "Explore wildlife photography.", "photo-1459262838948-3e2de6c1ec80"],
+                ["Birds", "Discover beautiful birds.", "photo-1444464666168-49d633b86797"]
+            ]
+        }
+    },
+
+    cars: {
+        title: "🚗 Cars & Technology",
+        description: "Explore luxury vehicles, supercars, gadgets and exciting technology.",
+        topics: {
+            "All": [
+                ["Luxury Cars", "Discover beautiful luxury automobiles.", "photo-1492144534655-ae79c964c9d7"],
+                ["Sports Cars", "Explore exciting sports car photography.", "photo-1503376780353-7e6692767b70"],
+                ["Classic Cars", "Discover timeless automobile designs.", "photo-1533473359331-0135ef1b58bf"],
+                ["Motorcycles", "Explore amazing motorcycles.", "photo-1558981806-ec527fa84c39"],
+                ["Technology", "Discover modern technology and innovation.", "photo-1518770660439-4636190af475"],
+                ["Computers", "Explore computers and modern gadgets.", "photo-1498050108023-c5249f4df085"]
+            ],
+            "Luxury Cars": [
+                ["Luxury Vehicles", "Explore beautiful luxury vehicles.", "photo-1492144534655-ae79c964c9d7"],
+                ["Supercars", "Discover amazing sports cars.", "photo-1503376780353-7e6692767b70"]
+            ],
+            "Technology": [
+                ["Gadgets", "Discover modern gadgets.", "photo-1518770660439-4636190af475"],
+                ["Computers", "Explore computer technology.", "photo-1498050108023-c5249f4df085"]
+            ]
+        }
+    },
+
+    travel: {
+        title: "🌍 Travel & Nature",
+        description: "Explore beautiful destinations, beaches, mountains and amazing places.",
+        topics: {
+            "All": [
+                ["Beautiful Beaches", "Discover stunning beaches around the world.", "photo-1507525428034-b723cf961d3e"],
+                ["Mountains", "Explore breathtaking mountain views.", "photo-1464822759023-fed622ff2c3b"],
+                ["Waterfalls", "Discover beautiful waterfalls.", "photo-1432405972618-c60b0225b8f9"],
+                ["Amazing Cities", "Explore beautiful cities and architecture.", "photo-1519501025264-65ba15a82390"],
+                ["Nature", "Enjoy beautiful natural landscapes.", "photo-1470770841072-f978cf4d019e"],
+                ["Travel", "Find inspiration for your next adventure.", "photo-1469474968028-56623f02e42e"]
+            ],
+            "Beaches": [
+                ["Tropical Beaches", "Explore tropical destinations.", "photo-1507525428034-b723cf961d3e"],
+                ["Island Life", "Discover beautiful island destinations.", "photo-1510414842594-a61c69b5ae57"]
+            ],
+            "Mountains": [
+                ["Mountain Views", "Discover beautiful mountain landscapes.", "photo-1464822759023-fed622ff2c3b"],
+                ["Nature Trails", "Explore beautiful natural scenery.", "photo-1470770841072-f978cf4d019e"]
+            ]
+        }
+    },
+
+    food: {
+        title: "🍕 Food & Cooking",
+        description: "Discover delicious meals, recipes, food inspiration and cooking ideas.",
+        topics: {
+            "All": [
+                ["Delicious Meals", "Discover delicious food inspiration.", "photo-1504674900247-0877df9cc836"],
+                ["Desserts", "Explore beautiful desserts and sweet treats.", "photo-1488477181946-6428a0291777"],
+                ["Healthy Food", "Discover healthy meal inspiration.", "photo-1512621776951-a57141f2eefd"],
+                ["Breakfast", "Explore breakfast ideas.", "photo-1533089860892-a7c6f0a88666"],
+                ["Pizza", "Discover delicious pizza ideas.", "photo-1513104890138-7c749659a591"],
+                ["Cooking", "Explore food preparation and cooking.", "photo-1556911220-bff31c812dba"]
+            ],
+            "Healthy Food": [
+                ["Fresh Meals", "Discover healthy food ideas.", "photo-1512621776951-a57141f2eefd"],
+                ["Fruit", "Explore colourful fresh fruits.", "photo-1490474418585-ba9bad8fd0ea"]
+            ],
+            "Desserts": [
+                ["Sweet Treats", "Discover beautiful desserts.", "photo-1488477181946-6428a0291777"],
+                ["Cakes", "Explore delicious cakes.", "photo-1578985545062-69928b1d9587"]
+            ]
+        }
+    },
+
+    lifestyle: {
+        title: "✨ Lifestyle & Beauty",
+        description: "Explore beauty, skincare, fitness, interior design and everyday inspiration.",
+        topics: {
+            "All": [
+                ["Beauty", "Discover beauty and self-care inspiration.", "photo-1522335789203-aabd1fc54bc9"],
+                ["Skincare", "Explore skincare inspiration.", "photo-1608248543803-ba4f8c70ae0b"],
+                ["Hairstyles", "Discover beautiful hairstyles.", "photo-1524504388940-b1c1722653e1"],
+                ["Fitness", "Explore fitness and exercise inspiration.", "photo-1517836357463-d25dfeac3438"],
+                ["Interior Design", "Discover beautiful home interiors.", "photo-1600210492486-724fe5c67fb0"],
+                ["Home Ideas", "Explore beautiful home inspiration.", "photo-1600607687939-ce8a6c25118c"]
+            ],
+            "Beauty": [
+                ["Beauty Inspiration", "Discover beauty inspiration.", "photo-1522335789203-aabd1fc54bc9"],
+                ["Skincare", "Explore skincare ideas.", "photo-1608248543803-ba4f8c70ae0b"]
+            ],
+            "Fitness": [
+                ["Fitness", "Discover fitness inspiration.", "photo-1517836357463-d25dfeac3438"],
+                ["Healthy Living", "Explore healthy lifestyle ideas.", "photo-1518611012118-696072aa579a"]
+            ]
+        }
+    }
+};
+
+const params = new URLSearchParams(window.location.search);
+const categoryKey = params.get("category") || "fashion";
+const category = categories[categoryKey] || categories.fashion;
+
+const title = document.getElementById("categoryTitle");
+const description = document.getElementById("categoryDescription");
+const topicButtons = document.getElementById("topicButtons");
+const grid = document.getElementById("exploreGrid");
+
+title.textContent = category.title;
+description.textContent = category.description;
+
+function showTopic(topic) {
+    grid.replaceChildren();
+
+    const items = category.topics[topic] || category.topics["All"];
+
+    items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "explore-card";
+
+        const img = document.createElement("img");
+        img.src = `https://images.unsplash.com/${item[2]}?auto=format&fit=crop&w=800&q=80`;
+        img.alt = item[0];
+        img.loading = "lazy";
+
+        const content = document.createElement("div");
+        content.className = "explore-card-content";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item[0];
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = item[1];
+
+        content.append(heading, paragraph);
+        card.append(img, content);
+        grid.appendChild(card);
+    });
+}
+
+Object.keys(category.topics).forEach((topic, index) => {
+    const button = document.createElement("button");
+    button.textContent = topic;
+
+    if (index === 0) button.classList.add("active");
+
+    button.addEventListener("click", () => {
+        topicButtons.querySelectorAll("button").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        showTopic(topic);
+    });
+
+    topicButtons.appendChild(button);
+});
+
+showTopic("All");
