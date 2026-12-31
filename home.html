@@ -1,18 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VICKY WEB - Meet Friends</title>
+
+    <title>VICKY WEB - Discover Your World</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="social-body">
+<body class="social-body modern-home">
 
 <header class="social-header">
+
     <h1>VICKY WEB</h1>
 
-    <input type="search" placeholder="Search friends, people and posts...">
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search VICKY WEB..."
+    >
 
     <nav>
         <a href="home.html">Home</a>
@@ -20,65 +28,254 @@
         <a href="message.html">Messages</a>
         <button id="logoutBtn">Logout</button>
     </nav>
+
 </header>
 
-<main class="social-layout">
+<main class="modern-layout">
 
-    <aside class="social-sidebar">
-        <h2>Welcome!</h2>
+    <!-- LEFT SIDEBAR -->
+
+    <aside class="home-sidebar">
+
+        <h3>Welcome back!</h3>
+
         <p id="welcomeName">Your profile</p>
+
+        <div class="sidebar-divider"></div>
 
         <a href="profile.html">👤 My Profile</a>
         <a href="message.html">💬 Messages</a>
-        <a href="#">👥 Find Friends</a>
-        <a href="#">📸 Photos</a>
-        <a href="#">⚙️ Settings</a>
+        <a href="#discover">🌍 Discover</a>
+        <a href="#animal-world">🐶 Animal World</a>
+        <a href="#nature">🌳 Nature</a>
+        <a href="#postsContainer">📰 News Feed</a>
+
     </aside>
 
-    <section class="social-feed">
 
-        <div class="welcome-card">
-            <h2>Welcome to VICKY WEB! ❤️</h2>
-            <p>Meet new people, make friends and share your world.</p>
+    <!-- MAIN NEWS FEED -->
+
+    <section class="modern-feed">
+
+        <div class="home-welcome">
+
+            <span>WELCOME TO YOUR COMMUNITY</span>
+
+            <h2>Discover. Connect. Share.</h2>
+
+            <p>
+                Explore beautiful moments, meet interesting people
+                and share your world with VICKY WEB.
+            </p>
+
         </div>
 
-        <div class="create-post">
-    <h3>What's on your mind?</h3>
 
-    <textarea id="postText"
-        placeholder="Share something with your friends..."></textarea>
+        <!-- CREATE POST -->
 
-    <input type="file" id="postImage" accept="image/png,image/jpeg,image/webp">
+        <div class="modern-create-post">
 
-    <button type="button" id="publishPost">Publish Post</button>
+            <h3>What's on your mind?</h3>
 
-    <p id="postStatus"></p>
-</div>
+            <textarea
+                id="postText"
+                placeholder="Share something interesting..."
+            ></textarea>
 
-<div id="postsContainer"></div>
-        <div class="post-card">
-            <h3>Welcome to VICKY WEB 🌍</h3>
-            <p>Connect with people, discover new friendships and share beautiful moments.</p>
-            <p>❤️ Like &nbsp;&nbsp; 💬 Comment &nbsp;&nbsp; ↗ Share</p>
+            <div class="post-upload-area">
+
+                <label for="postImage">
+                    📷 Add Photo
+                </label>
+
+                <input
+                    type="file"
+                    id="postImage"
+                    accept="image/png,image/jpeg,image/webp"
+                >
+
+                <button type="button" id="publishPost">
+                    Publish Post
+                </button>
+
+            </div>
+
+            <p id="postStatus"></p>
+
         </div>
 
-        <div class="post-card">
-            <h3>Make new friends!</h3>
-            <p>Your next friendship could start right here. Welcome to our community!</p>
-            <p>❤️ Like &nbsp;&nbsp; 💬 Comment &nbsp;&nbsp; ↗ Share</p>
-        </div>
+
+        <!-- DISCOVERY SECTION -->
+
+        <section class="discovery-section" id="discover">
+
+            <div class="section-heading">
+                <h2>Explore the World</h2>
+                <p>Interesting pictures and beautiful discoveries.</p>
+            </div>
+
+
+            <div class="discovery-grid">
+
+                <article class="discovery-card" id="animal-world">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
+                        alt="Beautiful dog"
+                    >
+
+                    <div class="discovery-caption">
+                        <h3>Animal World</h3>
+                        <p>Discover amazing animals and pets.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="discovery-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900"
+                        alt="Beautiful mountain landscape"
+                    >
+
+                    <div class="discovery-caption">
+                        <h3>Beautiful Places</h3>
+                        <p>Explore breathtaking destinations.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="discovery-card" id="nature">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"
+                        alt="Beautiful green forest"
+                    >
+
+                    <div class="discovery-caption">
+                        <h3>Nature & Wildlife</h3>
+                        <p>Enjoy the beauty of nature.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="discovery-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900"
+                        alt="Delicious food"
+                    >
+
+                    <div class="discovery-caption">
+                        <h3>Food & Lifestyle</h3>
+                        <p>Discover food and everyday inspiration.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="discovery-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900"
+                        alt="Beautiful car"
+                    >
+
+                    <div class="discovery-caption">
+                        <h3>Cars & Technology</h3>
+                        <p>Explore machines and innovation.</p>
+                    </div>
+
+                </article>
+
+
+                <article class="discovery-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900"
+                        alt="Fashion and lifestyle"
+                    >
+
+                    <div class="discovery-caption">
+                        <h3>Fashion & Style</h3>
+                        <p>Discover fashion and creativity.</p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- MEMBER NEWS FEED -->
+
+        <section class="member-feed">
+
+            <div class="section-heading">
+                <h2>Community News Feed</h2>
+                <p>See what people are sharing.</p>
+            </div>
+
+            <div id="postsContainer"></div>
+
+        </section>
 
     </section>
 
-    <aside class="social-right">
-        <h3>People you may know</h3>
-        <p>New friends will appear here.</p>
 
-        <h3>Online Friends</h3>
-        <p>Your online friends will appear here.</p>
+    <!-- RIGHT SIDEBAR -->
+
+    <aside class="home-right-sidebar">
+
+        <div class="right-sidebar-card">
+
+            <h3>🌟 Trending on VICKY WEB</h3>
+
+            <p>🐶 Animals and Pets</p>
+            <p>🌍 Travel and Adventure</p>
+            <p>📸 Photography</p>
+            <p>🌳 Nature and Wildlife</p>
+            <p>🍔 Food and Lifestyle</p>
+
+        </div>
+
+
+        <div class="right-sidebar-card">
+
+            <h3>👥 People You May Know</h3>
+
+            <p>Discover new people and make friends.</p>
+
+        </div>
+
+
+        <div class="right-sidebar-card">
+
+            <h3>💙 About VICKY WEB</h3>
+
+            <p>
+                A community where people connect,
+                discover interesting things and share
+                beautiful moments.
+            </p>
+
+        </div>
+
     </aside>
 
 </main>
+
+
+<footer class="home-footer">
+
+    <p>© 2026 VICKY WEB. All rights reserved.</p>
+
+</footer>
+
 
 <script type="module" src="js/main.js"></script>
 
