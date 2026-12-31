@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Categories | VICKY WEB</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .category-page {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .category-banner {
+            padding: 40px 25px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #102b50, #2876b9);
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .category-banner h2 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .category-banner p {
+            line-height: 1.7;
+        }
+
+        .category-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        .category-topics button {
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 25px;
+            padding: 11px 18px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .category-topics button.active,
+        .category-topics button:hover {
+            background: #1769aa;
+            color: white;
+            border-color: #1769aa;
+        }
+
+        #categoryFeed {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,.08);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .category-card-content {
+            padding: 17px;
+        }
+
+        .category-card-content h3 {
+            margin: 8px 0;
+        }
+
+        .category-card-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .category-back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 800px) {
+            #categoryFeed {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 520px) {
+            #categoryFeed {
+                grid-template-columns: 1fr;
+            }
+
+            .category-banner h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="social-body">
+
+    <header class="social-header">
+
+        <h1>VICKY WEB</h1>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="message.html">Messages</a>
+        </nav>
+
+    </header>
+
+    <main class="category-page">
+
+        <a class="category-back" href="home.html">
+            ← Back to Homepage
+        </a>
+
+        <section class="category-banner">
+
+            <span>VICKY WEB DISCOVERY</span>
+
+            <h2 id="categoryTitle">Explore the World</h2>
+
+            <p id="categoryDescription">
+                Discover beautiful pictures, interesting information
+                and inspiration.
+            </p>
+
+        </section>
+
+        <h2>Explore Topics</h2>
+
+        <div class="category-topics" id="categoryTopics">
+
+            <button class="active" data-topic="all">
+                All
+            </button>
+
+        </div>
+
+        <h2>Discover More</h2>
+
+        <div id="categoryFeed">
+
+            <p>Loading pictures...</p>
+
+        </div>
+
+    </main>
+
+    <footer class="home-footer">
+        <p>© 2026 VICKY WEB. All rights reserved.</p>
+    </footer>
+
+    <script src="js/category.js"></script>
+
+</body>
+
+</html>
